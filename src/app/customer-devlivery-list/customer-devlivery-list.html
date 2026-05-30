@@ -1,0 +1,55 @@
+<div class="customer-list">
+  <h1>Customer List</h1>
+
+  @if (loading()) {
+    <p class="status-msg">Loading customers...</p>
+  }
+
+  @if (error()) {
+    <p class="status-msg" style="color: #dc2626">Unable to load customers</p>
+  }
+
+  @if (!loading() && !error()) {
+    @if (customerDelivery().length === 0) {
+      <p class="status-msg">No customers found</p>
+    } @else {
+      <div class="table-responsive">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Address Count</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (customer of customerDelivery(); track customer.id) {
+              <tr>
+                <td>{{ customer.id }}</td>
+                <td><strong>{{ customer.name }}</strong></td>
+                <td>{{ customer.email }}</td>
+                <td>{{ customer.phone }}</td>
+                <td>
+                  <span class="address-badge">
+                    {{ customer.deliveryAddresses?.length || 0 }} Addresses
+                  </span>
+                </td>
+                <td>
+                  <div class="actions-cell">
+                    <button class="btn-detail" (click)="viewDetail(customer.id!)">Detail</button>
+                    <button class="btn-edit" (click)="editCustomer(customer.id!)">Edit</button>
+                    <button class="btn-delete" (click)="deleteCustomer(customer.id!)">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,64 @@
+<div class="nested-form-page">
+  <h1>{{ isEditMode ? 'Edit Customer Delivery' : 'Customer Delivery Form' }}</h1>
+
+  <form [formGroup]="nestedForm" (ngSubmit)="onSubmit()" class="nested-form">
+
+    <div class="form-field">
+      <label>Name</label>
+      <input type="text" formControlName="name" />
+    </div>
+
+    <div class="form-field">
+      <label>Email</label>
+      <input type="email" formControlName="email" />
+    </div>
+
+    <div class="form-field">
+      <label>Phone</label>
+      <input type="text" formControlName="phone" />
+    </div>
+
+    <div formArrayName="deliveryAddresses" class="addresses">
+
+      @for (address of deliveryAddresses.controls; track $index; let i = $index) {
+        <div [formGroupName]="i" class="address-card">
+
+          <h3>Address {{ i + 1 }}</h3>
+
+          <div class="form-field">
+            <label>Name</label>
+            <input type="text" formControlName="name" />
+          </div>
+
+          <div class="form-field">
+            <label>Building No</label>
+            <input type="text" formControlName="buildingNo" />
+          </div>
+
+          <div class="form-field">
+            <label>Street</label>
+            <input type="text" formControlName="street" />
+          </div>
+
+          <button type="button"
+                  (click)="removeAddress(i)"
+                  [disabled]="deliveryAddresses.length === 1"
+                  [class.delete-btn]="address.value.id">
+            {{ address.value.id ? 'Delete' : 'Remove' }}
+          </button>
+
+        </div>
+      }
+
+    </div>
+
+    <div class="actions">
+      <button type="button" (click)="addAddress()">Add Address</button>
+      
+      <button type="submit" [disabled]="nestedForm.invalid">
+        {{ isEditMode ? 'Update' : 'Save' }}
+      </button>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,95 @@
+<div class="detail-page">
+
+  @if (loading()) {
+
+    <p>Loading customer detail...</p>
+
+  } @else {
+
+    @if (error()) {
+
+      <p>Unable to load customer detail.</p>
+
+    } @else {
+
+      @if (customer()) {
+
+        <div class="card">
+
+          <h1>Customer Detail</h1>
+
+          <div class="info">
+            <strong>ID:</strong>
+            {{ customer()?.id }}
+          </div>
+
+          <div class="info">
+            <strong>Name:</strong>
+            {{ customer()?.name }}
+          </div>
+
+          <div class="info">
+            <strong>Email:</strong>
+            {{ customer()?.email }}
+          </div>
+
+          <div class="info">
+            <strong>Phone:</strong>
+            {{ customer()?.phone }}
+          </div>
+
+          <hr>
+
+          <h2>Delivery Addresses</h2>
+
+          @if (customer()?.deliveryAddresses?.length === 0) {
+
+            <p>No addresses found.</p>
+
+          } @else {
+
+            <div class="address-list">
+
+              @for (
+                address of customer()?.deliveryAddresses;
+                track address.id
+              ) {
+
+                <div class="address-card">
+
+                  <p>
+                    <strong>Name:</strong>
+                    {{ address.name }}
+                  </p>
+
+                  <p>
+                    <strong>Building No:</strong>
+                    {{ address.buildingNo }}
+                  </p>
+
+                  <p>
+                    <strong>Street:</strong>
+                    {{ address.street }}
+                  </p>
+
+                </div>
+
+              }
+
+            </div>
+
+          }
+
+          <button (click)="backToList()">
+            Back
+          </button>
+
+        </div>
+
+      }
+
+    }
+
+  }
+
+</div>
